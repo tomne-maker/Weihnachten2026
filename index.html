@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachten 2026</title>
+<meta name="claude:search" content="Festliche Weihnachtsseite 2026 mit Countdown bis Heiligabend, einem Online-Adventskalender mit 24 Türchen voller Weihnachtsbräuche und einer Übersicht von Advent bis Neujahr. Oben eine illustrierte Winternacht mit verschneitem rotem Haus, geschmücktem Tannenbaum, Schneemann, Mond und fallendem Schnee. Auch: Adventskalender, Weihnachtscountdown, Weihnachtsgrüße.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f2c14e' d='M12 2.5l2.8 6 6.6.7-4.9 4.5 1.4 6.5L12 17l-5.9 3.2 1.4-6.5L2.6 9.2l6.6-.7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1b22);--ink:light-dark(#1b1e21,#eef2f4);--soft:light-dark(#596068,#a7b3ba);
+  --card:light-dark(#f1f4f3,#172832);--line:light-dark(#dde3e6,#263943);
+  --red:light-dark(#c8102e,#ff5468);--fir:#173f2f;--gold:#f2c14e;--night:#123241;
+  --sky1:#0b2230;--sky2:#2b5a6c;--pale:#cfe0e9;--mint:#bcd6c8;
+  --disp:"Mountains of Christmas",Georgia,serif;--body:Nunito,"Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);overflow-x:clip}
+h1,h2{font-family:var(--disp);font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,4.6vw,48px)}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lead{margin:8px 0 0;color:var(--soft);max-width:62ch}
+
+/* Kopf mit Winternacht */
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));color:#fff;overflow:hidden;isolation:isolate}
+.top,.intro{position:relative;z-index:2;max-width:calc(1240px + 10vw);margin:0 auto}
+.top{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;padding-top:12px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;text-decoration:none;font-size:17px;min-height:44px}
+.brand svg{width:24px;height:24px;color:var(--gold)}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.top nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{background:rgba(255,255,255,.12)}
+.top a:focus-visible,.foot a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.intro{padding-top:clamp(20px,4.5vw,52px)}
+h1{font-size:clamp(42px,6.4vw,52px)}
+.today{margin:10px 0 0;font-size:17px;color:var(--pale);font-weight:700}
+.count{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:clamp(18px,3vw,28px)}
+.count div{display:grid;padding-right:clamp(14px,3vw,34px)}
+.count div+div{border-left:1px solid rgba(255,255,255,.28);padding-left:clamp(14px,3vw,34px)}
+.count b{font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.count span{font-size:14px;color:var(--pale);margin-top:6px}
+.cdl{margin:14px 0 0;font-size:16px;color:var(--pale)}
+.scene{display:block;width:100%;height:clamp(230px,34vw,440px);margin-top:clamp(-80px,-5vw,-24px);position:relative;z-index:0}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.bulb{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.3}}
+
+/* Adventskalender */
+.calgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(20px,3vw,32px);align-items:stretch}
+.doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.2vw,12px);align-content:start}
+.door{position:relative;aspect-ratio:1;border:0;padding:0;background:none;perspective:700px;cursor:pointer;border-radius:10px;font:inherit;color:inherit}
+.door:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.door.sel{outline:3px solid var(--ink);outline-offset:3px}
+.in,.flap{position:absolute;inset:0;border-radius:10px;display:grid;place-items:center}
+.in{background:var(--card);border:1px solid var(--line);color:var(--red);align-content:center;gap:0}
+.in svg{width:40%;height:40%}
+.in small{font-weight:800;font-size:13px;color:var(--soft)}
+.flap{transform-origin:left center;transition:transform .8s cubic-bezier(.3,.7,.2,1),color .3s,opacity .3s .5s;font-family:var(--disp);font-weight:700;font-size:clamp(26px,3.4vw,38px);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -6px 0 rgba(0,0,0,.16);overflow:hidden}
+.flap::before{content:"";position:absolute;left:8%;right:8%;top:0;height:8px;background:#f4f8fb;border-radius:0 0 8px 8px;transition:opacity .3s}
+.r .flap{background:linear-gradient(160deg,#d21f38,#a10f25)}
+.g .flap{background:linear-gradient(160deg,#276d4d,#174d35)}
+.door.today .flap{box-shadow:0 0 0 3px var(--gold),inset 0 -6px 0 rgba(0,0,0,.16)}
+.door.open .flap{transform:rotateY(-100deg);color:transparent;box-shadow:none;opacity:0}
+.door.open .flap::before{opacity:0}
+.door.locked{cursor:default}
+.detail{background:var(--night);color:#fff;border-radius:16px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;align-items:flex-start}
+.dn{font-family:var(--disp);font-size:clamp(60px,8vw,88px);line-height:.9;color:var(--gold)}
+.dd{margin:8px 0 0;font-weight:700;color:var(--pale);font-size:15px}
+.detail h3{margin:14px 0 6px;font-size:22px;line-height:1.25}
+.tx{margin:0;font-size:17px}
+.btn{margin-top:18px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--gold);color:#1b1e21;font:800 16px var(--body);cursor:pointer}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.reset{margin-top:auto;padding:14px 0 0;min-height:44px;background:none;border:0;color:var(--pale);font:700 14px var(--body);text-decoration:underline;cursor:pointer}
+.reset:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{margin:14px 0 0;font-size:14px;color:var(--soft)}
+
+/* Festtage */
+.fest{background:var(--fir);color:#fff}
+.fest .lead{color:var(--mint)}
+.festgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(20px,3vw,32px);align-items:center}
+.fest h3{margin:0 0 8px;font-size:20px}
+.wreath svg{width:100%;height:auto;display:block}
+.candle:not(.lit) .flame{display:none}
+.adv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;margin-top:6px;gap:4px}
+.adv b{display:block;font-size:16px}
+.adv small{color:var(--mint);font-size:14px}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.days li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.08)}
+.dt{display:grid;text-align:center;min-width:58px;font-size:13px;color:var(--mint);font-weight:700;line-height:1.25}
+.dt b{font-size:30px;color:#fff;line-height:1}
+.days strong{display:block;font-size:18px;line-height:1.3}
+.days small{color:var(--mint);font-size:14px}
+.st{font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+.days li.past{opacity:.55}
+.days li.next .st{background:var(--red);color:#fff}
+.days li.now{background:var(--gold);color:#1b1e21}
+.days li.now .dt,.days li.now .dt b,.days li.now small{color:#1b1e21}
+.days li.now .st{background:#1b1e21;color:var(--gold)}
+
+/* Gruß */
+.foot{background:linear-gradient(var(--sky2),var(--sky1));color:#fff;text-align:center}
+.foot svg{width:40px;height:40px;color:var(--gold)}
+.foot h2{max-width:22ch;margin:10px auto 0}
+.foot p{color:var(--pale);margin:14px auto 0;max-width:60ch}
+.foot a{font-weight:800;display:inline-flex;min-height:44px;align-items:center}
+
+@media(max-width:860px){.calgrid,.festgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}.days li{grid-template-columns:auto minmax(0,1fr);padding:12px}.days .st{grid-column:2;justify-self:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bulb{animation:none}.flap,.flap::before{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.8 6 6.6.7-4.9 4.5 1.4 6.5L12 17l-5.9 3.2 1.4-6.5L2.6 9.2l6.6-.7z"/></symbol>
+  <symbol id="ic-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a5.5 5.5 0 0 0-5.5 5.5v4.2L4.3 15.6c-.4.6 0 1.4.7 1.4h14c.7 0 1.1-.8.7-1.4l-2.2-3.4V8A5.5 5.5 0 0 0 12 2.5zM9.5 18.5a2.5 2.5 0 0 0 5 0z"/></symbol>
+  <symbol id="ic-tree" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l5 7h-2.6l3.8 5.5h-2.7l3.5 5H5l3.5-5H5.8L9.6 8.5H7zM10.6 19.5h2.8v3h-2.8z"/></symbol>
+  <symbol id="ic-gift" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h18v4H3zM4.5 13h6.3v8H4.5zM13.2 13h6.3v8h-6.3zM10.8 8h2.4v13h-2.4zM12 7.6C10 4 6.4 3.6 6.4 6c0 1.6 2.6 1.9 5.6 1.6zm0 0c2-3.6 5.6-4 5.6-1.6 0 1.6-2.6 1.9-5.6 1.6z"/></symbol>
+  <symbol id="ic-candle" viewBox="0 0 24 24"><path fill="currentColor" d="M9 10.5h6v11H9zM12 2.5c1.8 2.3 2.4 3.4 2.4 4.6a2.4 2.4 0 0 1-4.8 0c0-1.2.6-2.3 2.4-4.6z"/></symbol>
+  <symbol id="ic-flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.6 10.6l3.3-.9-.9-3.3M20.4 13.4l-3.3.9.9 3.3M3.6 13.4l3.3.9-.9 3.3M20.4 10.6l-3.3-.9.9-3.3"/></g></symbol>
+</svg>
+
+<header class="hero" id="start">
+  <div class="top pad">
+    <a class="brand" href="#start"><svg aria-hidden="true"><use href="#ic-star"/></svg>Weihnachten 2026</a>
+    <nav aria-label="Seitenbereiche">
+      <a href="#start">Countdown</a>
+      <a href="#kalender">Adventskalender</a>
+      <a href="#festtage">Festtage</a>
+    </nav>
+  </div>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <div class="intro pad">
+    <h1>Frohe Weihnachten 2026</h1>
+    <p class="today" id="today">Countdown, Adventskalender und alle Festtage auf einen Blick</p>
+    <div class="count" id="count">
+      <div><b id="cd-d">–</b><span>Tage</span></div>
+      <div><b id="cd-h">–</b><span>Stunden</span></div>
+      <div><b id="cd-m">–</b><span>Minuten</span></div>
+      <div><b id="cd-s">–</b><span>Sekunden</span></div>
+    </div>
+    <p class="cdl" id="cd-label">bis Heiligabend am Donnerstag, 24. Dezember 2026</p>
+  </div>
+
+  <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Verschneite Winternacht: rotes Haus mit erleuchteten Fenstern, geschmückter Tannenbaum mit Lichterkette und Schneemann unter dem Mond">
+    <defs>
+      <radialGradient id="moonglow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".42"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="ball" cx=".66" cy=".34" r=".78"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9cdde"/></radialGradient>
+      <radialGradient id="warm"><stop offset="0" stop-color="#ffd86e" stop-opacity=".55"/><stop offset="1" stop-color="#ffd86e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fb"/><stop offset="1" stop-color="#d6e3ee"/></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d9e7"/><stop offset="1" stop-color="#a3bbcf"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#93231e"/><stop offset="1" stop-color="#b8362d"/></linearGradient>
+      <symbol id="fir" viewBox="0 0 100 160">
+        <rect x="45" y="138" width="10" height="22" fill="#4a2f22"/>
+        <path d="M50 56Q70 100 98 142Q50 150 2 142Q30 100 50 56Z" fill="#123a2b"/>
+        <path d="M50 56Q70 100 98 142Q74 147 50 146Z" fill="#1f5641"/>
+        <path d="M2 142Q26 134 50 140Q74 134 98 142Q74 150 50 147Q26 150 2 142Z" fill="#e9f1f7"/>
+        <path d="M50 26Q66 62 88 96Q50 104 12 96Q34 62 50 26Z" fill="#123a2b"/>
+        <path d="M50 26Q66 62 88 96Q70 101 50 100Z" fill="#1f5641"/>
+        <path d="M12 96Q31 89 50 94Q69 89 88 96Q69 103 50 101Q31 103 12 96Z" fill="#e9f1f7"/>
+        <path d="M50 0Q60 28 76 54Q50 60 24 54Q40 28 50 0Z" fill="#123a2b"/>
+        <path d="M50 0Q60 28 76 54Q63 58 50 57Z" fill="#1f5641"/>
+        <path d="M24 54Q37 48 50 52Q63 48 76 54Q63 59 50 58Q37 59 24 54Z" fill="#e9f1f7"/>
+        <path d="M50 0Q54 10 57 18Q50 22 43 18Q46 10 50 0Z" fill="#f4f8fb"/>
+      </symbol>
+      <symbol id="firflat" viewBox="0 0 100 160"><path fill="currentColor" d="M50 0L72 52H62L86 100H72L98 146H56V160H44V146H2L28 100H14L38 52H28Z"/></symbol>
+    </defs>
+
+    <g fill="#fff">
+      <circle cx="40" cy="40" r="1.4" opacity=".8"/><circle cx="120" cy="96" r="1.1" opacity=".6"/><circle cx="190" cy="28" r="1.6" opacity=".9"/>
+      <circle cx="260" cy="130" r="1.1" opacity=".6"/><circle cx="318" cy="62" r="1.3" opacity=".8"/><circle cx="380" cy="18" r="1" opacity=".6"/>
+      <circle cx="430" cy="110" r="1.5" opacity=".8"/><circle cx="488" cy="48" r="1.1" opacity=".7"/><circle cx="548" cy="140" r="1.2" opacity=".6"/>
+      <circle cx="600" cy="30" r="1.6" opacity=".9"/><circle cx="660" cy="98" r="1.1" opacity=".6"/><circle cx="716" cy="22" r="1.3" opacity=".8"/>
+      <circle cx="770" cy="120" r="1" opacity=".6"/><circle cx="826" cy="44" r="1.2" opacity=".7"/><circle cx="980" cy="30" r="1.5" opacity=".8"/>
+      <circle cx="1040" cy="110" r="1.1" opacity=".6"/><circle cx="1096" cy="52" r="1.6" opacity=".9"/><circle cx="1160" cy="130" r="1.1" opacity=".6"/>
+      <circle cx="1180" cy="24" r="1.3" opacity=".8"/><circle cx="80" cy="150" r="1" opacity=".5"/><circle cx="700" cy="160" r="1" opacity=".5"/>
+    </g>
+
+    <circle cx="905" cy="80" r="115" fill="url(#moonglow)"/>
+    <circle cx="905" cy="80" r="34" fill="#f8f2da"/>
+    <circle cx="894" cy="71" r="6" fill="#e8dfc0"/><circle cx="916" cy="93" r="4.5" fill="#e8dfc0"/><circle cx="914" cy="66" r="3" fill="#e8dfc0"/>
+
+    <path d="M0 262C120 228 260 240 380 230C520 218 640 196 780 214C900 228 1020 236 1200 212V420H0Z" fill="#4e7a8e"/>
+    <g style="color:#3b6577">
+      <use href="#firflat" x="52" y="222" width="18" height="29"/><use href="#firflat" x="74" y="226" width="16" height="26"/>
+      <use href="#firflat" x="330" y="206" width="18" height="29"/><use href="#firflat" x="352" y="211" width="15" height="24"/>
+      <use href="#firflat" x="606" y="186" width="18" height="29"/><use href="#firflat" x="628" y="191" width="16" height="26"/><use href="#firflat" x="650" y="188" width="18" height="29"/>
+      <use href="#firflat" x="1000" y="208" width="18" height="29"/><use href="#firflat" x="1024" y="204" width="16" height="26"/><use href="#firflat" x="1128" y="194" width="18" height="29"/>
+    </g>
+
+    <path d="M0 312C160 276 300 292 440 288C600 284 700 262 860 276C1000 288 1100 300 1200 282V420H0Z" fill="url(#mid)"/>
+    <use href="#fir" x="180" y="232" width="56" height="90"/><use href="#fir" x="232" y="252" width="44" height="70"/>
+    <use href="#fir" x="956" y="226" width="54" height="86"/><use href="#fir" x="1006" y="246" width="42" height="67"/>
+
+    <path d="M0 372C200 340 380 352 560 350C760 348 960 336 1200 360V420H0Z" fill="url(#near)"/>
+    <path d="M0 404C180 386 360 396 520 402V420H0Z" fill="#cbdbe8" opacity=".7"/>
+
+    <g>
+      <g fill="#6b4a37">
+        <rect x="300" y="322" width="8" height="38"/><rect x="330" y="320" width="8" height="38"/><rect x="360" y="318" width="8" height="38"/><rect x="390" y="318" width="8" height="38"/><rect x="420" y="318" width="8" height="38"/>
+        <rect x="300" y="331" width="128" height="5"/><rect x="300" y="345" width="128" height="5"/>
+      </g>
+      <g fill="#f4f8fb">
+        <ellipse cx="304" cy="321" rx="6" ry="3"/><ellipse cx="334" cy="319" rx="6" ry="3"/><ellipse cx="364" cy="317" rx="6" ry="3"/><ellipse cx="394" cy="317" rx="6" ry="3"/><ellipse cx="424" cy="317" rx="6" ry="3"/>
+        <rect x="300" y="329" width="128" height="3" rx="1.5"/>
+      </g>
+    </g>
+
+    <g>
+      <path d="M500 352H690L630 372H420Z" fill="#b5c8d8" opacity=".75"/>
+      <ellipse cx="590" cy="364" rx="130" ry="18" fill="url(#warm)"/>
+      <path d="M462 270L500 262V352L462 346Z" fill="#6f1d19"/>
+      <path d="M472 294L488 292V318L472 320Z" fill="#e9b94f"/>
+      <path d="M490 268L590 192L552 198L452 274Z" fill="#d3e1ec"/>
+      <path d="M449 277L491 270" stroke="#e8f0f6" stroke-width="8" stroke-linecap="round"/>
+      <rect x="522" y="206" width="20" height="44" fill="#7a231e"/>
+      <rect x="518" y="200" width="28" height="9" rx="4" fill="#f4f8fb"/>
+      <path d="M532 196C522 180 544 170 534 152C526 138 546 128 540 112" fill="none" stroke="#d7e3ec" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+      <rect x="500" y="262" width="180" height="90" fill="url(#wall)"/>
+      <path d="M500 262L590 198L680 262Z" fill="url(#wall)"/>
+      <path d="M484 272L590 190L696 272" fill="none" stroke="#f4f8fb" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="590" cy="236" r="11" fill="#ffd56a" stroke="#5a1714" stroke-width="3"/>
+      <path d="M590 225V247M579 236H601" stroke="#5a1714" stroke-width="2.5"/>
+      <g fill="#ffd56a" stroke="#5a1714" stroke-width="3">
+        <rect x="518" y="284" width="40" height="38"/><rect x="622" y="284" width="40" height="38"/>
+      </g>
+      <path d="M538 284V322M518 303H558M642 284V322M622 303H662" stroke="#5a1714" stroke-width="3"/>
+      <rect x="514" y="321" width="48" height="5" rx="2" fill="#f4f8fb"/><rect x="618" y="321" width="48" height="5" rx="2" fill="#f4f8fb"/>
+      <path d="M572 352V304Q572 298 578 298H602Q608 298 608 304V352Z" fill="#1f5a40"/>
+      <circle cx="590" cy="318" r="7" fill="none" stroke="#3a8a5e" stroke-width="4"/>
+      <path d="M586 324L590 321L594 324L592 329L590 326L588 329Z" fill="#d21f38"/>
+      <circle cx="601" cy="330" r="2" fill="#f2c14e"/>
+      <rect x="562" y="350" width="56" height="6" rx="3" fill="#f4f8fb"/>
+      <g fill="#c4d4e1"><ellipse cx="586" cy="368" rx="4" ry="2.4"/><ellipse cx="597" cy="378" rx="4" ry="2.4"/><ellipse cx="585" cy="390" rx="4.4" ry="2.6"/><ellipse cx="599" cy="402" rx="4.4" ry="2.6"/><ellipse cx="586" cy="414" rx="4.8" ry="2.8"/></g>
+    </g>
+
+    <g>
+      <path d="M712 358H808L760 374H656Z" fill="#b5c8d8" opacity=".7"/>
+      <use href="#fir" x="700" y="166" width="120" height="192"/>
+      <g class="lights">
+        <circle class="bulb" cx="745" cy="222" r="4" fill="#ff4d5e"/><circle class="bulb" cx="772" cy="226" r="4" fill="#ffd25a" style="animation-delay:-.6s"/>
+        <circle class="bulb" cx="760" cy="200" r="3.5" fill="#fff4d6" style="animation-delay:-1.4s"/>
+        <circle class="bulb" cx="728" cy="272" r="4" fill="#7fd3ff" style="animation-delay:-.9s"/><circle class="bulb" cx="754" cy="279" r="4" fill="#ff4d5e" style="animation-delay:-1.9s"/>
+        <circle class="bulb" cx="785" cy="274" r="4" fill="#fff4d6" style="animation-delay:-.3s"/><circle class="bulb" cx="762" cy="250" r="4" fill="#ffd25a" style="animation-delay:-2.2s"/>
+        <circle class="bulb" cx="738" cy="302" r="4" fill="#ffd25a" style="animation-delay:-1.1s"/><circle class="bulb" cx="790" cy="302" r="4" fill="#ff4d5e" style="animation-delay:-.4s"/>
+        <circle class="bulb" cx="716" cy="326" r="4" fill="#fff4d6" style="animation-delay:-1.6s"/><circle class="bulb" cx="745" cy="333" r="4" fill="#7fd3ff" style="animation-delay:-2.4s"/>
+        <circle class="bulb" cx="776" cy="331" r="4" fill="#ffd25a" style="animation-delay:-.8s"/><circle class="bulb" cx="804" cy="322" r="4" fill="#ff4d5e" style="animation-delay:-1.3s"/>
+      </g>
+      <polygon points="760,150 763.5,159.1 773.3,159.7 765.7,165.9 768.2,175.3 760,170 751.8,175.3 754.3,165.9 746.7,159.7 756.5,159.1" fill="#ffd25a"/>
+    </g>
+
+    <g>
+      <ellipse cx="852" cy="364" rx="46" ry="7" fill="#b5c8d8" opacity=".7"/>
+      <path d="M862 290L836 270M842 275L834 276M898 290L924 274M918 278L926 280" stroke="#5a3b28" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="880" cy="334" r="28" fill="url(#ball)"/>
+      <circle cx="880" cy="293" r="20" fill="url(#ball)"/>
+      <circle cx="880" cy="262" r="14" fill="url(#ball)"/>
+      <rect x="866" y="272" width="28" height="7" rx="3" fill="#c8102e"/>
+      <path d="M886 277L892 295L899 293L894 276Z" fill="#a50e26"/>
+      <rect x="864" y="247" width="32" height="5" rx="2" fill="#1d2226"/><rect x="869" y="228" width="22" height="20" fill="#1d2226"/><rect x="869" y="242" width="22" height="4" fill="#c8102e"/>
+      <g fill="#1d2226"><circle cx="875" cy="259" r="1.8"/><circle cx="885" cy="259" r="1.8"/><circle cx="880" cy="288" r="2.2"/><circle cx="880" cy="299" r="2.2"/><circle cx="880" cy="326" r="2.2"/></g>
+      <path d="M880 263L896 266L880 268Z" fill="#f08a24"/>
+    </g>
+
+    <use href="#fir" x="60" y="250" width="90" height="144"/>
+    <use href="#fir" x="-24" y="206" width="124" height="198"/>
+    <use href="#fir" x="1040" y="262" width="80" height="128"/>
+    <use href="#fir" x="1092" y="196" width="130" height="208"/>
+  </svg>
+</header>
+
+<main>
+  <section class="band" id="kalender">
+    <div class="wrap">
+      <h2>Adventskalender</h2>
+      <p class="lead">Jeden Tag im Dezember öffnet sich ein Türchen – mit einem kleinen Brauch oder einer Geschichte rund um Weihnachten.</p>
+      <div class="calgrid">
+        <div>
+          <div class="doors" id="doors"></div>
+          <p class="note">Geöffnete Türchen merkt sich dein Browser.</p>
+        </div>
+        <aside class="detail" id="detail" aria-live="polite">
+          <div class="dn" id="dt-n">24</div>
+          <p class="dd" id="dt-date">1. bis 24. Dezember</p>
+          <h3 id="dt-title">Wähle ein Türchen</h3>
+          <p class="tx" id="dt-text">Jedes Türchen öffnet sich an seinem Tag.</p>
+          <button class="btn" id="dt-btn" type="button" hidden>Türchen öffnen</button>
+          <button class="reset" id="reset" type="button">Alle Türchen wieder schließen</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band fest" id="festtage">
+    <div class="wrap">
+      <h2>Von Advent bis Neujahr</h2>
+      <p class="lead">Alle Termine der Weihnachtszeit 2026 – der heutige Tag ist markiert.</p>
+      <div class="festgrid">
+        <div class="wreath">
+          <h3>Adventskranz</h3>
+          <svg viewBox="0 0 480 230" role="img" aria-label="Adventskranz mit vier roten Kerzen; brennende Kerzen zeigen die vergangenen Adventssonntage">
+            <defs>
+              <linearGradient id="cand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a30d24"/><stop offset="1" stop-color="#dc2a43"/></linearGradient>
+              <radialGradient id="fg"><stop offset="0" stop-color="#ffd86e" stop-opacity=".6"/><stop offset="1" stop-color="#ffd86e" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="240" cy="196" rx="226" ry="30" fill="#0e2c20"/>
+            <ellipse cx="240" cy="180" rx="210" ry="30" fill="none" stroke="#2a6347" stroke-width="28"/>
+            <g class="candle lit" id="cand-1"><g class="flame"><circle cx="100" cy="58" r="36" fill="url(#fg)"/><path d="M100 38C110 52 110 64 100 70C90 64 90 52 100 38Z" fill="#ffc23d"/><path d="M100 52C104 58 104 64 100 67C96 64 96 58 100 52Z" fill="#fff2c4"/></g><path d="M100 82V72" stroke="#2a1a12" stroke-width="2.5"/><rect x="80" y="82" width="40" height="104" rx="4" fill="url(#cand)"/><ellipse cx="100" cy="82" rx="20" ry="5" fill="#e4485c"/></g>
+            <g class="candle lit" id="cand-2"><g class="flame"><circle cx="190" cy="46" r="36" fill="url(#fg)"/><path d="M190 26C200 40 200 52 190 58C180 52 180 40 190 26Z" fill="#ffc23d"/><path d="M190 40C194 46 194 52 190 55C186 52 186 46 190 40Z" fill="#fff2c4"/></g><path d="M190 70V60" stroke="#2a1a12" stroke-width="2.5"/><rect x="170" y="70" width="40" height="104" rx="4" fill="url(#cand)"/><ellipse cx="190" cy="70" rx="20" ry="5" fill="#e4485c"/></g>
+            <g class="candle lit" id="cand-3"><g class="flame"><circle cx="290" cy="46" r="36" fill="url(#fg)"/><path d="M290 26C300 40 300 52 290 58C280 52 280 40 290 26Z" fill="#ffc23d"/><path d="M290 40C294 46 294 52 290 55C286 52 286 46 290 40Z" fill="#fff2c4"/></g><path d="M290 70V60" stroke="#2a1a12" stroke-width="2.5"/><rect x="270" y="70" width="40" height="104" rx="4" fill="url(#cand)"/><ellipse cx="290" cy="70" rx="20" ry="5" fill="#e4485c"/></g>
+            <g class="candle lit" id="cand-4"><g class="flame"><circle cx="380" cy="58" r="36" fill="url(#fg)"/><path d="M380 38C390 52 390 64 380 70C370 64 370 52 380 38Z" fill="#ffc23d"/><path d="M380 52C384 58 384 64 380 67C376 64 376 58 380 52Z" fill="#fff2c4"/></g><path d="M380 82V72" stroke="#2a1a12" stroke-width="2.5"/><rect x="360" y="82" width="40" height="104" rx="4" fill="url(#cand)"/><ellipse cx="380" cy="82" rx="20" ry="5" fill="#e4485c"/></g>
+            <path d="M30 182A210 30 0 0 0 450 182" fill="none" stroke="#3b8460" stroke-width="30" stroke-linecap="round"/>
+            <path d="M44 188A200 26 0 0 0 436 188" fill="none" stroke="#4f9b73" stroke-width="6" stroke-dasharray="3 14" stroke-linecap="round"/>
+            <g fill="#d8253f"><circle cx="70" cy="196" r="7"/><circle cx="150" cy="207" r="7"/><circle cx="240" cy="211" r="7"/><circle cx="330" cy="207" r="7"/><circle cx="410" cy="196" r="7"/></g>
+            <g fill="#ff8a98"><circle cx="72" cy="194" r="2"/><circle cx="152" cy="205" r="2"/><circle cx="242" cy="209" r="2"/><circle cx="332" cy="205" r="2"/><circle cx="412" cy="194" r="2"/></g>
+          </svg>
+          <div class="adv">
+            <div><b>1. Advent</b><small>29. Nov.</small></div>
+            <div><b>2. Advent</b><small>6. Dez.</small></div>
+            <div><b>3. Advent</b><small>13. Dez.</small></div>
+            <div><b>4. Advent</b><small>20. Dez.</small></div>
+          </div>
+        </div>
+        <ol class="days" id="days">
+          <li data-d="2026-12-24"><span class="dt"><b>24</b>Dez · Do</span><span><strong>Heiligabend</strong><small>Bescherung am Abend · Läden meist bis 14 Uhr</small></span><span class="st"></span></li>
+          <li data-d="2026-12-25"><span class="dt"><b>25</b>Dez · Fr</span><span><strong>1. Weihnachtsfeiertag</strong><small>Gesetzlicher Feiertag</small></span><span class="st"></span></li>
+          <li data-d="2026-12-26"><span class="dt"><b>26</b>Dez · Sa</span><span><strong>2. Weihnachtsfeiertag</strong><small>Gesetzlicher Feiertag</small></span><span class="st"></span></li>
+          <li data-d="2026-12-31"><span class="dt"><b>31</b>Dez · Do</span><span><strong>Silvester</strong><small>Um Mitternacht beginnt 2027</small></span><span class="st"></span></li>
+          <li data-d="2027-01-01"><span class="dt"><b>1</b>Jan · Fr</span><span><strong>Neujahr</strong><small>Gesetzlicher Feiertag</small></span><span class="st"></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <svg aria-hidden="true"><use href="#ic-star"/></svg>
+  <h2>Frohe Weihnachten und einen guten Rutsch ins Jahr 2027</h2>
+  <p>Wir wünschen euch ruhige, warme Feiertage mit viel Zeit für Familie und Freunde.</p>
+  <a href="#start">Nach oben</a>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const MON = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  const WD = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const fmt = d => `${WD[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]}`;
+  const days = (a, b) => Math.round((day(b) - day(a)) / 864e5);
+  const inDays = k => k === 0 ? 'heute' : k === 1 ? 'morgen' : k < 0 ? 'vorbei' : `in ${k} Tagen`;
+  const today = day(new Date());
+
+  /* Heute-Zeile */
+  const SPECIAL = {
+    '2026-11-29': '1. Advent', '2026-12-6': '2. Advent und Nikolaus', '2026-12-13': '3. Advent',
+    '2026-12-20': '4. Advent', '2026-12-21': 'Wintersonnenwende', '2026-12-24': 'Heiligabend',
+    '2026-12-25': '1. Weihnachtsfeiertag', '2026-12-26': '2. Weihnachtsfeiertag',
+    '2026-12-31': 'Silvester', '2027-1-1': 'Neujahr'
+  };
+  const sp = SPECIAL[`${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`];
+  $('today').textContent = `Heute ist ${fmt(today)}` + (sp ? ` – ${sp}` : '');
+
+  /* Countdown */
+  const XMAS = new Date(2026, 11, 24), NY = new Date(2027, 0, 1);
+  const pad = n => String(n).padStart(2, '0');
+  let timer = 0;
+  function tick() {
+    const n = new Date();
+    let target = XMAS, label = 'bis Heiligabend am Donnerstag, 24. Dezember 2026';
+    if (n >= XMAS) { target = NY; label = 'bis zum neuen Jahr 2027'; }
+    const ms = target - n;
+    if (ms <= 0) {
+      $('count').hidden = true;
+      $('cd-label').textContent = 'Frohes neues Jahr 2027!';
+      clearInterval(timer);
+      return;
+    }
+    const s = Math.floor(ms / 1000);
+    $('cd-d').textContent = Math.floor(s / 86400);
+    $('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
+    $('cd-s').textContent = pad(s % 60);
+    $('cd-label').textContent = label;
+  }
+  tick();
+  timer = setInterval(tick, 1000);
+
+  /* Adventskalender */
+  const T = [
+    ['Der Adventskalender', 'Einer der ersten gedruckten Adventskalender kam Anfang des 20. Jahrhunderts aus München, vom Verleger Gerhard Lang. Vorher malten viele Familien 24 Kreidestriche an die Tür und wischten jeden Tag einen weg.'],
+    ['Der Adventskranz', '1839 hängte der Hamburger Theologe Johann Hinrich Wichern einen Holzreifen mit Kerzen auf: kleine für die Werktage, große für die Sonntage. Daraus wurde unser Kranz mit vier Kerzen.'],
+    ['Der Nussknacker', 'Die bunten Nussknacker aus dem Erzgebirge werden seit dem 19. Jahrhundert gedrechselt. Oft sind es Könige, Soldaten oder Gendarmen – die Obrigkeit musste hier die harten Nüsse knacken.'],
+    ['Barbarazweige', 'Heute ist Barbaratag. Wer am 4. Dezember Kirsch- oder Forsythienzweige schneidet und ins Wasser stellt, hat mit etwas Glück zu Weihnachten Blüten in der Vase.'],
+    ['Der Striezelmarkt', 'Der Dresdner Striezelmarkt fand 1434 zum ersten Mal statt und gehört zu den ältesten Weihnachtsmärkten Deutschlands. Sein Name kommt vom Striezel, einem alten Wort für Stollen.'],
+    ['Nikolaus', 'Am 6. Dezember stehen geputzte Stiefel vor der Tür. Der Brauch erinnert an Nikolaus von Myra, einen Bischof aus dem 4. Jahrhundert, der heimlich Bedürftige beschenkt haben soll.'],
+    ['Elisenlebkuchen', 'Echte Elisenlebkuchen müssen mindestens 25 Prozent Mandeln oder Nüsse enthalten und dürfen höchstens 10 Prozent Mehl haben. Darum sind sie so saftig.'],
+    ['Der Christbaum', 'Schon um 1600 schmückten Familien im Elsass Tannenbäume mit Äpfeln, Papierrosen und Oblaten. Kerzen kamen später dazu, elektrische Lichterketten erst im 20. Jahrhundert.'],
+    ['Glaskugeln aus Lauscha', 'Im thüringischen Lauscha bliesen Glasmacher Mitte des 19. Jahrhunderts die ersten gläsernen Christbaumkugeln – der Legende nach, weil Äpfel und Nüsse zu teuer waren.'],
+    ['Der Stollen', 'Der Dresdner Stollen wurde 1474 erstmals urkundlich erwähnt. Damals war er ein karges Fastengebäck aus Mehl, Hefe und Wasser, denn Butter war in der Adventszeit verboten.'],
+    ['Der Schwibbogen', 'Der Lichterbogen stammt aus dem Erzgebirge und erinnert an die Bergleute, die im Winter kaum Tageslicht sahen. Der älteste bekannte Schwibbogen wurde 1740 in Johanngeorgenstadt geschmiedet.'],
+    ['Der Herrnhuter Stern', 'Der Stern mit seinen 25 Zacken stammt aus Herrnhut in der Oberlausitz. Er entstand im 19. Jahrhundert in den Internaten der Herrnhuter Brüdergemeine – als Bastelarbeit im Geometrieunterricht.'],
+    ['Luciafest', 'In Schweden ist heute Luciafest: Ein Mädchen mit einem Kranz aus Kerzen auf dem Kopf führt einen Lichterzug an, dazu gibt es Safrangebäck.'],
+    ['Die Krippe', '1223 stellte Franz von Assisi bei Greccio die Weihnachtsgeschichte mit echtem Ochs und Esel nach. Daraus entstand der Brauch, zu Hause eine Krippe aufzubauen.'],
+    ['Der Weihnachtsstern', 'Die Pflanze stammt aus Mexiko. Ihr Rot kommt nicht von Blüten, sondern von Hochblättern – die eigentlichen Blüten sind die kleinen gelben Knöpfchen in der Mitte.'],
+    ['O Tannenbaum', 'Den bekannten Weihnachtstext schrieb der Leipziger Lehrer Ernst Anschütz 1824. Die Melodie ist älter und stammt aus einem Volkslied.'],
+    ['Zimtsterne', 'Zimtsterne kommen ganz ohne Mehl aus: Der Teig besteht aus gemahlenen Mandeln, Zucker, Eiweiß und Zimt, die weiße Glasur aus Eischnee und Puderzucker.'],
+    ['Der Mistelzweig', 'Wer sich unter einem Mistelzweig trifft, darf sich küssen – so will es ein Brauch aus England. Die Mistel galt schon bei den Kelten als besondere Pflanze.'],
+    ['Räuchermännchen', 'Wenn im Erzgebirge die Räucherkerze im Bauch des Männchens glimmt, steigt der Duft aus seinem Mund. Beliebt sind Figuren wie Förster, Bergmann oder Nachtwächter.'],
+    ['Rudolph', 'Das Rentier mit der roten Nase entstand erst 1939: Robert L. May dachte es sich für ein Malbuch der amerikanischen Kaufhauskette Montgomery Ward aus.'],
+    ['Wintersonnenwende', 'Heute ist der kürzeste Tag des Jahres. Ab morgen werden die Tage wieder länger – erst nur um Sekunden, bis Ende Januar schon um mehr als eine Stunde.'],
+    ['Christkind oder Weihnachtsmann', 'Früher brachte der Nikolaus die Geschenke. Martin Luther rückte stattdessen das Christkind und den Weihnachtstag in den Mittelpunkt. Heute bringt im Süden eher das Christkind die Gaben, im Norden eher der Weihnachtsmann.'],
+    ['Stille Nacht', 'Morgen vor 208 Jahren, am Heiligabend 1818, erklang „Stille Nacht“ zum ersten Mal – in der Kirche von Oberndorf bei Salzburg, begleitet von einer Gitarre.'],
+    ['Frohe Weihnachten!', 'Das letzte Türchen ist offen. Wir wünschen euch einen gemütlichen Heiligabend, schöne Feiertage mit Familie und Freunden und einen guten Rutsch ins Jahr 2027.']
+  ];
+  const ORDER = [7,15,2,20,11,23,4,18,9,1,13,22,6,17,24,3,12,19,8,14,21,5,16,10];
+  const ICONS = ['star','bell','tree','gift','candle','flake'];
+  const KEY = 'weihnachten2026-tueren';
+  const avail = n => today >= new Date(2026, 11, n);
+  const todayN = today.getFullYear() === 2026 && today.getMonth() === 11 && today.getDate() <= 24 ? today.getDate() : 0;
+  const all = Array.from({ length: 24 }, (_, i) => i + 1);
+  const defaults = () => all.filter(n => avail(n) && n !== todayN);
+  let opened = null;
+  try { opened = JSON.parse(localStorage.getItem(KEY)); } catch (e) { opened = null; }
+  if (!Array.isArray(opened)) opened = defaults();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (e) {} };
+
+  const doorsEl = $('doors');
+  doorsEl.innerHTML = ORDER.map(n =>
+    `<button type="button" class="door ${n % 2 ? 'r' : 'g'}" id="door-${n}" data-n="${n}">` +
+    `<span class="in"><svg aria-hidden="true"><use href="#ic-${ICONS[n % ICONS.length]}"/></svg><small>${n}</small></span>` +
+    `<span class="flap" aria-hidden="true">${n}</span></button>`).join('');
+
+  let sel = 0;
+  function paint() {
+    for (const n of all) {
+      const b = $('door-' + n), o = opened.includes(n), a = avail(n);
+      b.classList.toggle('open', o && a);
+      b.classList.toggle('today', n === todayN);
+      b.classList.toggle('locked', !a);
+      b.classList.toggle('sel', n === sel);
+      b.setAttribute('aria-label', `Türchen ${n}` + (n === todayN ? ', heute' : '') + (!a ? ', noch verschlossen' : o ? ', geöffnet' : ''));
+    }
+  }
+  function detail(n, date, title, text, btn) {
+    $('dt-n').textContent = n;
+    $('dt-date').textContent = date;
+    $('dt-title').textContent = title;
+    $('dt-text').textContent = text;
+    $('dt-btn').hidden = !btn;
+  }
+  function show(n) {
+    sel = n;
+    const d = new Date(2026, 11, n);
+    if (!avail(n)) {
+      const k = days(today, d);
+      detail(n, fmt(d), 'Noch etwas Geduld', `Dieses Türchen öffnet sich am ${fmt(d)} – ${k === 1 ? 'also morgen' : `noch ${k} Tage`}.`, false);
+    } else {
+      if (!opened.includes(n)) { opened.push(n); save(); }
+      detail(n, fmt(d), T[n - 1][0], T[n - 1][1], false);
+    }
+    paint();
+  }
+  function intro() {
+    sel = 0;
+    if (todayN && !opened.includes(todayN)) {
+      detail(todayN, fmt(today), `Heute ist Türchen ${todayN} dran`, 'Klick auf das Türchen mit dem goldenen Rand – oder hier:', true);
+      $('dt-btn').textContent = `Türchen ${todayN} öffnen`;
+    } else {
+      const last = opened.filter(avail).sort((a, b) => b - a)[0];
+      if (last) { show(last); return; }
+      detail(1, '1. Dezember 2026', 'Bald geht es los', 'Am 1. Dezember öffnet sich das erste Türchen.', false);
+    }
+    paint();
+  }
+  doorsEl.addEventListener('click', e => {
+    const b = e.target.closest('.door');
+    if (b) show(+b.dataset.n);
+  });
+  $('dt-btn').addEventListener('click', () => { if (todayN) show(todayN); });
+  $('reset').addEventListener('click', () => { opened = defaults(); save(); intro(); });
+  intro();
+
+  /* Advent und Festtage */
+  [[1, 29, 10], [2, 6, 11], [3, 13, 11], [4, 20, 11]].forEach(([i, d, m]) => {
+    $('cand-' + i).classList.toggle('lit', today >= new Date(2026, m, d));
+  });
+  let nextMarked = false;
+  for (const li of $('days').children) {
+    const [y, m, d] = li.dataset.d.split('-').map(Number);
+    const k = days(today, new Date(y, m - 1, d));
+    li.querySelector('.st').textContent = inDays(k);
+    li.classList.toggle('past', k < 0);
+    li.classList.toggle('now', k === 0);
+    if (k > 0 && !nextMarked) { li.classList.add('next'); nextMarked = true; }
+  }
+
+  /* Schneefall */
+  const cv = $('snow'), cx = cv.getContext('2d');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, flakes = [], last = 0, running = false;
+  const mk = any => ({ x: Math.random() * W, y: any ? Math.random() * H : -6, r: .8 + Math.random() * 2.4, v: .3 + Math.random() * .9, p: Math.random() * 6.28 });
+  function draw(t) {
+    const dt = last ? Math.min(50, t - last) / 16.7 : 1;
+    last = t;
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      if (running) {
+        f.y += f.v * f.r * .5 * dt;
+        f.p += .012 * dt;
+        f.x += Math.sin(f.p) * .35 * dt;
+        if (f.y > H + 6) Object.assign(f, mk(false));
+      }
+      cx.beginPath();
+      cx.arc(f.x, f.y, f.r, 0, 6.283);
+      cx.fill();
+    }
+    if (running) requestAnimationFrame(draw);
+  }
+  function size() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    flakes = Array.from({ length: Math.round(Math.min(160, W / 7)) }, () => mk(true));
+    if (!running) draw(0);
+  }
+  function motion() {
+    const want = !rm.matches;
+    if (want && !running) { running = true; last = 0; requestAnimationFrame(draw); }
+    if (!want) { running = false; draw(0); }
+  }
+  const snowRO = new ResizeObserver(size);
+  snowRO.observe(cv);
+  rm.addEventListener('change', motion);
+  motion();
+}
+</script>
+</body>
+</html>
